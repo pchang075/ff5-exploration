@@ -1,0 +1,633 @@
+---
+title: "Final Project aw"
+output:
+  pdf_document: default
+  html_notebook: default
+---
+
+Breaking down the CAPM model:
+Expected return = Risk-free rate + compensation from systematic market risk
+E(Ri) = Rf + Bi [E(Rm) - Rf], where...
+Rf = Risk free rate
+Bi = industry/ aset coefficient
+[E(Rm) - Rf] = expected additional return from investing in the market instead of risk-free asset.
+
+Terms to understand in the Fama-French Model:
+1) Rm-Rf = Market minus Risk-Free
+2) SMB = difference between returns of small vs. big companies
+3) HML = difference between returns of value (high) vs. growth (low) vs. stocks
+  - Book value = what the company is worth according to accounting records
+  - Market value = what investors value the company at
+  - High B/M ratio = value stock, Low B/M ratio = growth stock
+4) RMV = difference between more profitable (robust) vs. less profitable (weak) companies
+5) CMA = difference between companies that invest less (conservative) vs. more (aggressive)
+
+For 5 Factor Model:
+Industry = B_0 + B_1(Rm-Rf) + B_2(SMB) + B_3(HML) + B_4(RMV) + B_5(CMA) + error
+
+
+The condensed and main analysis of the CAPM vs. FF3 vs. FF5.
+```{r}
+
+# ============================================================
+# CAPM, FF3, FF5: TREASURY-BILL AND GOLD BENCHMARKS
+# 10 Industries x 2 Benchmarks x 3 Models = 60 Models
+# Full sample: January 2000 - December 2025
+# ============================================================
+
+# 1. Load dataset
+data <- read.csv("industry_FF5_gold.csv")
+
+industries <- c(
+  "NoDur", "Durbl", "Manuf", "Enrgy", "HiTec",
+  "Telcm", "Shops", "Hlth", "Utils", "Other"
+)
+
+# 2. Define benchmarks
+benchmarks <- list(
+  TBill = list(rf = "TB_RF_pct", market = "Mkt_RF_pct"),
+  Gold  = list(rf = "Gold_Return_pct",
+               market = "Mkt_minus_Gold_pct")
+)
+
+# 3. Define model predictors
+factors <- list(
+  CAPM = character(0),
+  FF3  = c("SMB_pct", "HML_pct"),
+  FF5  = c("SMB_pct", "HML_pct", "RMW_pct", "CMA_pct")
+)
+
+# 4. Fit and print all models
+models <- list()
+
+for (ind in industries) {
+
+  models[[ind]] <- list()
+  
+  for (b in names(benchmarks)) {
+
+    spec <- benchmarks[[b]]
+
+    # Calculate returns relative to benchmark
+    temp <- data
+    temp$Y <- temp[[ind]] - temp[[spec$rf]]
+
+    models[[ind]][[b]] <- list()
+
+    # T-Bill: CAPM, FF3, FF5
+    # Gold: FF5 only
+    model_names <- if (b == "Gold") "FF5" else names(factors)
+
+    for (m in model_names) {
+
+      predictors <- c(spec$market, factors[[m]])
+
+      fit <- lm(
+        reformulate(predictors, response = "Y"),
+        data = temp
+      )
+
+      models[[ind]][[b]][[m]] <- fit
+
+      # Extract coefficients and R-squared
+      beta <- coef(fit)
+      s <- summary(fit)
+
+      # Labels for printing equations
+      labels <- c(
+        if (b == "TBill") "Mkt-RF" else "Mkt-Gold",
+        sub("_pct$", "", factors[[m]])
+      )
+
+      equation <- paste(
+        sprintf("%+.4f", beta[1]),
+        paste(
+          sprintf("%+.4f(%s)", beta[-1], labels),
+          collapse = " "
+        )
+      )
+
+      cat(sprintf(
+        "%-5s [%-5s %-4s]: Y = %s | R² = %.4f | Adj.R² = %.4f\n",
+        ind, b, m, equation,
+        s$r.squared, s$adj.r.squared
+      ))
+    }
+  }
+
+  cat("\n")
+}
+
+```
+
+
+Bar chart comparing the improvement in adjusted R^2 across all 10 industries:
+```{r}
+# ============================================================
+# IMPROVEMENT IN ADJUSTED R-SQUARED: FF5 vs FF3
+# Treasury-bill benchmark ONLY
+# ============================================================
+
+# Assumes the models from your earlier code are saved
+# as models[[industry]]$TBill$FF3 and $FF5
+
+industry_names <- c(
+  "NoDur", "Durbl", "Manuf", "Enrgy", "HiTec",
+  "Telcm", "Shops", "Hlth", "Utils", "Other"
+)
+
+# Calculate improvement in adjusted R-squared
+improvements <- sapply(industry_names, function(ind) {
+
+  ff3_r2 <- summary(models[[ind]]$TBill$FF3)$adj.r.squared
+  ff5_r2 <- summary(models[[ind]]$TBill$FF5)$adj.r.squared
+
+  ff5_r2 - ff3_r2
+})
+
+# Order industries by improvement
+improvements <- sort(improvements, decreasing = TRUE)
+
+# Plot
+barplot(
+  improvements,
+  main = "Improvement in Adjusted R-squared: FF5 vs FF3",
+  ylab = "Increase in Adjusted R-squared",
+  xlab = "Industry",
+  las = 2,
+  col = "steelblue"
+)
+
+abline(h = 0, lty = 2)
+
+# Print numerical improvements
+print(round(improvements, 4))
+
+```
+
+
+Now we compare the FF5 models with TBills and Gold as the "risk-free" rate.
+```{r}
+
+# ============================================================
+# FF5: TREASURY BILLS vs. GOLD
+# 10 Industries x 2 Benchmarks = 20 Models
+# ============================================================
+
+# 1. Load dataset
+data <- read.csv("industry_FF5_gold.csv")
+
+industries <- c(
+  "NoDur", "Durbl", "Manuf", "Enrgy", "HiTec",
+  "Telcm", "Shops", "Hlth", "Utils", "Other"
+)
+
+models <- list()
+results <- list()
+
+# Function to print regression equations
+print_model <- function(ind, name, fit, market) {
+  b <- coef(fit)
+  s <- summary(fit)
+
+  cat(sprintf(
+    paste0(
+      "%-5s [%-5s]: Y = %+.4f %+.4f(%s)",
+      " %+.4f(SMB) %+.4f(HML)",
+      " %+.4f(RMW) %+.4f(CMA)",
+      " | R² = %.4f | Adj.R² = %.4f\n"
+    ),
+    ind, name, b[1], b[2], market,
+    b[3], b[4], b[5], b[6],
+    s$r.squared, s$adj.r.squared
+  ))
+}
+
+# 2. Estimate both models for each industry
+for (ind in industries) {
+
+  temp <- data
+
+  # Dependent variables
+  temp$Y_TBill <- temp[[ind]] - temp$TB_RF_pct
+  temp$Y_Gold <- temp[[ind]] - temp$Gold_Return_pct
+
+  # Standard FF5
+  ff5_tb <- lm(
+    Y_TBill ~ Mkt_RF_pct + SMB_pct + HML_pct +
+      RMW_pct + CMA_pct,
+    data = temp
+  )
+
+  # Gold FF5
+  ff5_gold <- lm(
+    Y_Gold ~ Mkt_minus_Gold_pct + SMB_pct +
+      HML_pct + RMW_pct + CMA_pct,
+    data = temp
+  )
+
+  models[[ind]] <- list(
+    TBill = ff5_tb,
+    Gold = ff5_gold
+  )
+
+  # Print equations with R-squared
+  print_model(ind, "TBill", ff5_tb, "Mkt-RF")
+  print_model(ind, "Gold", ff5_gold, "Mkt-Gold")
+  cat("\n")
+
+  # 3. Out-of-sample comparison
+  train <- subset(temp, Date <= 201912)
+  test <- subset(temp, Date >= 202001)
+
+  tb_train <- update(ff5_tb, data = train)
+  gold_train <- update(ff5_gold, data = train)
+
+  # Reconstruct raw industry returns
+  pred_tb <- predict(tb_train, newdata = test) +
+    test$TB_RF_pct
+
+  pred_gold <- predict(gold_train, newdata = test) +
+    test$Gold_Return_pct
+
+  actual <- test[[ind]]
+
+  rmse_tb <- sqrt(mean((actual - pred_tb)^2))
+  rmse_gold <- sqrt(mean((actual - pred_gold)^2))
+
+  results[[ind]] <- data.frame(
+    Industry = ind,
+    TBill_RMSE = rmse_tb,
+    Gold_RMSE = rmse_gold,
+    Winner = ifelse(
+      rmse_tb < rmse_gold, "TBill", "Gold"
+    )
+  )
+}
+
+# 4. Print RMSE comparison
+comparison <- do.call(rbind, results)
+
+comparison$TBill_RMSE <- round(comparison$TBill_RMSE, 4)
+comparison$Gold_RMSE <- round(comparison$Gold_RMSE, 4)
+
+comparison$TBill_RMSE <- round(comparison$TBill_RMSE, 4)
+comparison$Gold_RMSE <- round(comparison$Gold_RMSE, 4)
+
+cat("\n========== FF5 RMSE COMPARISON ==========\n\n")
+print(comparison, row.names = FALSE)
+
+```
+
+
+Comparing full-saple RSS and TSS for both models. This is why gold can have higher R^2, but be worse in RMSE test.
+```{r}
+
+# Compare RSS and TSS for Treasury-bill vs Gold FF5
+
+for (ind in industries) {
+
+  cat("\nIndustry:", ind, "\n")
+
+  for (b in c("TBill", "Gold")) {
+
+    fit <- models[[ind]][[b]]
+
+    RSS <- sum(residuals(fit)^2)
+
+    TSS <- sum(
+      (model.response(model.frame(fit)) -
+       mean(model.response(model.frame(fit))))^2
+    )
+
+    cat(sprintf(
+      "%-5s: RSS = %.2f | TSS = %.2f | R² = %.4f\n",
+      b, RSS, TSS, summary(fit)$r.squared
+    ))
+  }
+}
+
+```
+
+Setting industry returns as the sole Y-variable instead:
+```{r}
+
+# ============================================================
+# FF5: TREASURY BILLS vs GOLD
+# SAME DEPENDENT VARIABLE: RAW INDUSTRY RETURNS
+# 10 Industries x 2 Models = 20 Regressions
+# ============================================================
+
+# 1. Load dataset
+data <- read.csv("industry_FF5_gold.csv")
+
+industries <- c(
+  "NoDur", "Durbl", "Manuf", "Enrgy", "HiTec",
+  "Telcm", "Shops", "Hlth", "Utils", "Other"
+)
+
+# 2. Define market predictors
+benchmarks <- c(
+  TBill = "Mkt_RF_pct",
+  Gold = "Mkt_minus_Gold_pct"
+)
+
+# 3. Store models
+models <- list()
+
+# 4. Run regressions
+for (ind in industries) {
+
+  models[[ind]] <- list()
+
+  for (b in names(benchmarks)) {
+
+    market <- benchmarks[[b]]
+
+    # Y is the RAW industry return
+    formula <- reformulate(
+      c(market, "SMB_pct", "HML_pct",
+        "RMW_pct", "CMA_pct"),
+      response = ind
+    )
+
+    fit <- lm(formula, data = data)
+
+    models[[ind]][[b]] <- fit
+
+    # Extract coefficients and R-squared
+    beta <- coef(fit)
+    s <- summary(fit)
+
+    market_label <- if (b == "TBill") {
+      "Mkt-RF"
+    } else {
+      "Mkt-Gold"
+    }
+
+    # Print regression equation
+    cat(sprintf(
+      paste0(
+        "%-5s [%-5s]: Y = %+.4f %+.4f(%s)",
+        " %+.4f(SMB) %+.4f(HML)",
+        " %+.4f(RMW) %+.4f(CMA)",
+        " | R² = %.4f | Adj.R² = %.4f\n"
+      ),
+      ind, b,
+      beta[1], beta[2], market_label,
+      beta[3], beta[4], beta[5], beta[6],
+      s$r.squared, s$adj.r.squared
+    ))
+  }
+
+  cat("\n")
+}
+
+```
+
+Final recommendation from ChatGPT: Original FF5 benchmark-relative models rewritten with actual returns as Y.
+Full-sample R² and adjusted R² measures how accurately each model reconstructs actual industry returns over 2000–2025.
+Test RMSE and test R² measures how accurately models estimated on 2000–2019 reconstruct actual returns over 2020–2025
+```{r}
+
+# ============================================================
+# FF5: TREASURY BILLS vs GOLD
+# SAME DEPENDENT VARIABLE: RAW INDUSTRY RETURNS
+# ============================================================
+
+# 1. Load data
+data <- read.csv("industry_FF5_gold.csv")
+
+data <- subset(data, Date >= 200001 & Date <= 202512)
+data <- data[order(data$Date), ]
+
+industries <- c(
+  "NoDur", "Durbl", "Manuf", "Enrgy", "HiTec",
+  "Telcm", "Shops", "Hlth", "Utils", "Other"
+)
+
+# 2. Define benchmark specifications
+benchmarks <- list(
+  TBill = list(
+    rf = "TB_RF_pct",
+    market = "Mkt_RF_pct",
+    rf_label = "Rf",
+    market_label = "Mkt-RF"
+  ),
+  Gold = list(
+    rf = "Gold_Return_pct",
+    market = "Mkt_minus_Gold_pct",
+    rf_label = "Gold",
+    market_label = "Mkt-Gold"
+  )
+)
+
+# 3. Training and testing periods
+train <- subset(data, Date <= 201912)
+test  <- subset(data, Date >= 202001)
+
+# 4. Store models and results
+models <- list()
+results <- list()
+comparison <- list()
+
+cat("\n========== FF5 REGRESSION EQUATIONS ==========\n\n")
+
+for (ind in industries) {
+
+  models[[ind]] <- list()
+
+  for (b in names(benchmarks)) {
+
+    spec <- benchmarks[[b]]
+
+    # Actual industry return is the dependent variable.
+    # The benchmark enters with a FIXED coefficient of 1.
+    formula <- as.formula(paste0(
+      ind, " ~ offset(", spec$rf, ") + ",
+      spec$market,
+      " + SMB_pct + HML_pct + RMW_pct + CMA_pct"
+    ))
+
+    # Full-sample regression: 2000-2025
+    fit <- lm(formula, data = data)
+
+    models[[ind]][[b]] <- fit
+
+    beta <- coef(fit)
+
+    # --------------------------------------------------------
+    # COMMON-TARGET IN-SAMPLE R-SQUARED
+    # --------------------------------------------------------
+
+    actual_full <- data[[ind]]
+    pred_full <- fitted(fit)
+
+    RSS <- sum((actual_full - pred_full)^2)
+    TSS <- sum((actual_full - mean(actual_full))^2)
+
+    n <- length(actual_full)
+    p <- length(beta) - 1
+
+    r2 <- 1 - RSS / TSS
+
+    adj_r2 <- 1 - (RSS / TSS) *
+      (n - 1) / (n - p - 1)
+
+    # --------------------------------------------------------
+    # PRINT REGRESSION EQUATION
+    # --------------------------------------------------------
+
+    cat(sprintf(
+      paste0(
+        "%-5s [%-5s]: Y = %+.4f +1.0000(%s)",
+        " %+.4f(%s)",
+        " %+.4f(SMB) %+.4f(HML)",
+        " %+.4f(RMW) %+.4f(CMA)",
+        " | R² = %.4f | Adj.R² = %.4f\n"
+      ),
+      ind, b,
+      beta[1], spec$rf_label,
+      beta[2], spec$market_label,
+      beta[3], beta[4], beta[5], beta[6],
+      r2, adj_r2
+    ))
+
+    # Save full-sample results
+    results[[paste(ind, b, sep = "_")]] <- data.frame(
+      Industry = ind,
+      Benchmark = b,
+      R2 = r2,
+      Adj_R2 = adj_r2
+    )
+
+    # --------------------------------------------------------
+    # OUT-OF-SAMPLE PREDICTION
+    # --------------------------------------------------------
+
+    # Fit using 2000-2019 only
+    fit_train <- lm(formula, data = train)
+
+    # Predict RAW returns in 2020-2025
+    # predict() automatically adds the offset.
+    pred_test <- predict(fit_train, newdata = test)
+
+    actual_test <- test[[ind]]
+
+    # RMSE
+    rmse <- sqrt(mean((actual_test - pred_test)^2))
+
+    # Test R-squared: same raw industry outcome
+    TSS_test <- sum(
+      (actual_test - mean(actual_test))^2
+    )
+
+    RSS_test <- sum((actual_test - pred_test)^2)
+
+    test_r2 <- 1 - RSS_test / TSS_test
+
+    # Save test results
+    comparison[[paste(ind, b, sep = "_")]] <- data.frame(
+      Industry = ind,
+      Benchmark = b,
+      RMSE = rmse,
+      Test_R2 = test_r2
+    )
+  }
+
+  cat("\n")
+}
+
+# ============================================================
+# 5. FULL-SAMPLE R-SQUARED COMPARISON
+# ============================================================
+
+r2_results <- do.call(rbind, results)
+
+r2_wide <- data.frame(
+  Industry = industries,
+  TBill_R2 = r2_results$R2[
+    r2_results$Benchmark == "TBill"
+  ],
+  Gold_R2 = r2_results$R2[
+    r2_results$Benchmark == "Gold"
+  ],
+  TBill_Adj_R2 = r2_results$Adj_R2[
+    r2_results$Benchmark == "TBill"
+  ],
+  Gold_Adj_R2 = r2_results$Adj_R2[
+    r2_results$Benchmark == "Gold"
+  ]
+)
+
+r2_wide$Winner <- ifelse(
+  r2_wide$TBill_R2 > r2_wide$Gold_R2,
+  "TBill", "Gold"
+)
+
+cat("\n========== FULL-SAMPLE R² COMPARISON ==========\n\n")
+print(
+  transform(
+    r2_wide,
+    TBill_R2 = round(TBill_R2, 4),
+    Gold_R2 = round(Gold_R2, 4),
+    TBill_Adj_R2 = round(TBill_Adj_R2, 4),
+    Gold_Adj_R2 = round(Gold_Adj_R2, 4)
+  ),
+  row.names = FALSE
+)
+
+# ============================================================
+# 6. OUT-OF-SAMPLE RMSE AND TEST R-SQUARED
+# ============================================================
+
+test_results <- do.call(rbind, comparison)
+
+test_wide <- data.frame(
+  Industry = industries,
+  TBill_RMSE = test_results$RMSE[
+    test_results$Benchmark == "TBill"
+  ],
+  Gold_RMSE = test_results$RMSE[
+    test_results$Benchmark == "Gold"
+  ],
+  TBill_Test_R2 = test_results$Test_R2[
+    test_results$Benchmark == "TBill"
+  ],
+  Gold_Test_R2 = test_results$Test_R2[
+    test_results$Benchmark == "Gold"
+  ]
+)
+
+test_wide$Winner <- ifelse(
+  test_wide$TBill_RMSE < test_wide$Gold_RMSE,
+  "TBill", "Gold"
+)
+
+cat("\n========== FF5 OUT-OF-SAMPLE COMPARISON ==========\n\n")
+print(
+  transform(
+    test_wide,
+    TBill_RMSE = round(TBill_RMSE, 4),
+    Gold_RMSE = round(Gold_RMSE, 4),
+    TBill_Test_R2 = round(TBill_Test_R2, 4),
+    Gold_Test_R2 = round(Gold_Test_R2, 4)
+  ),
+  row.names = FALSE
+)
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
