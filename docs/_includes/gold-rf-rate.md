@@ -67,7 +67,11 @@ Notice that TBills have a higher common-target in-sample $R^2$ in 8 of 10 indust
 
 # Discussion and Conclusions:
 In a nutshell, gold is not a good alternative risk-free asset. The main problem is the variance of gold. Even if the original industry and market returns were uncorrelated, subtracting the same volatile gold return from both could make the resulting variables strongly correlated.
-$$\text{Cov}(R_i-R_G,R_M-R_G) =\text{Cov}(R_S,R_M)-\text{Cov}(R_S,R_G)-\text{Cov}(R_M,R_G)+\boxed{\text{Var}(R_G)}$$ 
+
+$$
+\text{Cov}(R_i-R_G,R_M-R_G) =\text{Cov}(R_S,R_M)-\text{Cov}(R_S,R_G)-\text{Cov}(R_M,R_G)+\boxed{\text{Var}(R_G)}
+$$ 
+
 And even if we change the $Y$ to just be raw industry returns, gold does not outperform TBills (though the $R^2$ values are remarkably close). Possible directions for future work is to expand the dataset to include data before 2000s, possibly going back to 1900s and see if gold serves as a better metric than TBills in the high noon era of the Gold Standard prior to its sunset in the 1970s.
 
 # References:
