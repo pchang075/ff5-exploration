@@ -1,14 +1,12 @@
-Gold Risk-Free Rate Analysis
-
-# Problem and Motivation:
+# Gold Risk-Free Rate Analysis
 One of the basic assumptions of the Fama-French Model is having Treasury bills serve as the risk-free rate. The rate of return of Treasury bills is determined in advance by the government which makes it predictable and stable. However, prior to the U.S. going off the gold standard in 1971, gold was the universal measure for the value of a currency. Gold's problem though is it's volatility (financially). We wanted to see if in spite of its volatility, gold would still serve as a good alternative risk-free rate. In our world where central banks are diversifying away from the dollar, this substitution of gold for Treasury bills tests whether gold could serve as a standard it once was.
 
-# Methodology:
+## Methodology
 ChatGPT was crucial in writing the R code to implement the analysis. Starting with CAPM, then moving on to FF3 and finally to FF5, ChatGPT was used to write the code to read the data and create the models based on the data. In the gold comparison, ChatGPT merged the gold data with the original datasets in order to create the models for gold and compare them to the original FF5 models. Another area in which AI helped was explaining the problems associated with using gold as the risk free rate and the importance of $\text{Var}(G)$ in the equation below:
 
 $$\text{Cov}(S-G,M-G)=\text{Cov}(S,M)-\text{Cov}(S,G)-\text{Cov}(M,G)+\text{Var}(G)$$
 
-# Results and Findings:
+## Results and Findings
 The TBill and Gold regression models for each of the 10 industries are below. Note that for the TBill model, the dependent variable is $Y_{\text{TBill}} = R_i - R_f$ whereas for gold, it is $Y_{\text{Gold}} = R_i - R_g$. Consequently, the R-squared values for the models cannot be directly interpreted as evidence that gold produces more accurate predictions of actual industry returns.
 
 The original Fama–French Five-Factor (FF5) model using U.S. Treasury bills as the risk-free benchmark is:
@@ -69,7 +67,7 @@ To evaluate the two benchmarks on a common outcome, we reconstruct raw industry 
 
 Notice that TBills have a higher common-target in-sample $R^2$ in 8 of 10 industries. Gold performs slightly better in Energy and Other. These results contrast sharply with the original benchmark-relative $R^2$ comparisons where gold had the higher $R^2$ (albeit for a different dependent variable) because both models are now evaluated against the same raw industry returns.
 
-# Discussion and Conclusions:
+## Discussion and Conclusions
 In a nutshell, gold is not a good alternative risk-free asset. The main problem is the variance of gold. Even if the original industry and market returns were uncorrelated, subtracting the same volatile gold return from both could make the resulting variables strongly correlated.
 
 $$

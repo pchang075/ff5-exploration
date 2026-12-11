@@ -91,17 +91,23 @@ where $Z_j^{\mathsf{obs}}$ is the observed standardized coefficient variance for
 ## Results and Discussion
 The joint test yielded a p-value of 0.0003, leading to rejection of the joint null hypothesis at the 0.05 significance level. This provides evidence against the hypothesis that all five underlying factor exposures remained constant throughout the sample period. Below are the results for the factor-specific hypothesis tests:
 
-![Table 1. Hypothesis test results.](../figures/hypothesis_test_results.png)
+<figure style="text-align: center;">
+  <img src="../figures/hypothesis_test_results.png"
+       alt="Hypothesis test results"
+       style="width: 75%;">
+  <figcaption>
+    Table 2. Hypothesis test results.
+  </figcaption>
+</figure>
 
-<p align="center">
-    <em>Table 1. Hypothesis test results.</em>
-</p>
-
-![Figure 1. Null distribution of the joint test statistic.](../figures/null_distribution.png)
-
-<p align="center">
-    <em>Figure 1. Null distribution of the joint test statistic.</em>
-</p>
+<figure style="text-align: center;">
+  <img src="../figures/null_distribution.png"
+       alt="Null distribution of the joint test statistic"
+       style="width: 75%;">
+  <figcaption>
+    Figure 2. Null distribution of the joint test statistic.
+  </figcaption>
+</figure>
 
 The tests for the value (HML) and investment (CMA) factors were statistically significant even at a significance level of 0.01, providing strong evidence against the constant-coefficient null hypothesis for those factors. Although the test for the profitability factor (RMW) yielded a relatively small p-value of 0.0643, it did not reach statistical significance at the 0.05 significance level. The tests for the market excess (Mkt-RF) and size (SMB) factors also provided insufficient evidence to reject their respective null hypotheses. However, failure to reject these hypotheses does not establish that the underlying exposures are constant.
 

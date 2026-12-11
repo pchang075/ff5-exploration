@@ -1,7 +1,4 @@
-﻿# Problem and Motivation
-
-  
-
+﻿# Covid Structural Break Analysis
 The Fama French five factor model is a successful linear model for fitting/explaining
 historical stock returns across a wide variety of stocks/portfolios in the U.S. The factors
 in this model are summaries of returns across the entire market (generally all stocks
@@ -43,7 +40,6 @@ the pandemic, and if it still is, what factors became more important or less imp
 explaining returns in those industries pre and post pandemic.
 
 # Methodology
-
 For the analysis we used monthly return data from the Fama French data library
 which contains daily, weekly, and monthly data on industry returns and the fama
 from 1926 to September 2026. We split our time horizon into two equal regimes
@@ -88,7 +84,6 @@ tests to verify the assumptions of multiple linear regression, providing code
 examples for implementing models in R and explaining the fama french factors.
 
 # Results and Findings
-
 Results of the regression are summarized in the figure below. 
 
 ![Regression Results: Fama French Five Factor model in each industry. The first model is fit on the data before covid, and the second model is fit on the data after covid.](../figures/Regression%20Output.png) 
@@ -122,7 +117,6 @@ An interpretation is that the most prevalent factor pre and post-covid for expla
 returns for healthcare firms is their investment strategies.
 
 # Discussion and Conclusions
-
 The fama french five factor model is surprisingly robust to structural breaks in the
 market. Out of the five industries studied, three of those industries saw marginal
 changes in fit as measured by adjusted R^2, with the tech industry seeing improved fit
@@ -151,17 +145,3 @@ smaller portfolios. Analyzing the five factor model in those smaller portfolios 
 provide a path towards a root cause analysis for the structural break. We could also
 identify other models, or other factors that could help improve the fit and still maintain
 the economic interpretation of the five factor model.
-
-# References 
-
-1. Kenneth French Data Library. French, K. R. (n.d.). *Data library*. Tuck School of
-Business, Dartmouth College. Retrieved December 11, 2026, from
-https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html 
-
-2. The Impact of COVID-19 on the Fama-French Five-Factor Model. O’Donnell, N.,
-Shannon, D., Sheehan, B., & Ashraf, B. N. (2024). The impact of COVID-19 on the
-Fama-French five-factor model: Unmasking industry dynamics. *International Journal of
-Financial Studies, 12*(4), 98. https://doi.org/10.3390/ijfs12040098
-
-3. A Five-Factor Asset Pricing Model. Fama, E. F., & French, K. R. (2015). A five-factor
-asset pricing model. *Journal of Financial Economics, 116*(1), 1–22. https://doi.org/10.1016/j.jfineco.2014.10.010
