@@ -65,7 +65,7 @@ $$
 Z_j = \frac{S_j - \hat{\mu}_{j,0}}{\hat{\sigma}_{j,0}}. \qquad \qquad (7)
 $$
 
-Here, $$\hat{\mu}_{j,0}$ and $\hat{\sigma}_{j,0}$$ are the empirical mean and standard deviation of the simulated null distribution of rolling coefficient variances for factor $$j$$, respectively. The coefficient variances were standardized to account for differences in the location and dispersion of the factor-specific null distributions, allowing the statistics to be compared on a common scale. The same standardization parameters were applied to the observed and simulated coefficient variances, and the joint test statistic was calculated separately for each simulated dataset. The p-value for the test was
+Here, $$\hat{\mu}_{j,0}$$ and $$\hat{\sigma}_{j,0}$$ are the empirical mean and standard deviation of the simulated null distribution of rolling coefficient variances for factor $$j$$, respectively. The coefficient variances were standardized to account for differences in the location and dispersion of the factor-specific null distributions, allowing the statistics to be compared on a common scale. The same standardization parameters were applied to the observed and simulated coefficient variances, and the joint test statistic was calculated separately for each simulated dataset. The p-value for the test was
 
 $$
 p_{\mathrm{\mathsf{joint}}} = \frac{1 + \sum_{b=1}^B \mathbb{1}(S_{\mathsf{joint}}^{(b)} \ge S_{\mathsf{joint}}^{\mathsf{obs}})}{B+1}. \qquad \qquad (8)
@@ -96,7 +96,7 @@ The joint test yielded a p-value of 0.0003, leading to rejection of the joint nu
 <figure style="text-align: center;">
   <img src="figures/hypothesis_test_results.png"
        alt="Hypothesis test results"
-       style="width: 100%;">
+       style="width: 150%;">
   <figcaption>
     Table 2. Hypothesis test results.
   </figcaption>
