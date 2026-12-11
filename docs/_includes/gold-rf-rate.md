@@ -4,15 +4,19 @@ Gold Risk-Free Rate Analysis
 One of the basic assumptions of the Fama-French Model is having Treasury bills serve as the risk-free rate. The rate of return of Treasury bills is determined in advance by the government which makes it predictable and stable. However, prior to the U.S. going off the gold standard in 1971, gold was the universal measure for the value of a currency. Gold's problem though is it's volatility (financially). We wanted to see if in spite of its volatility, gold would still serve as a good alternative risk-free rate. In our world where central banks are diversifying away from the dollar, this substitution of gold for Treasury bills tests whether gold could serve as a standard it once was.
 
 # Methodology:
-ChatGPT was crucial in writing the R code to implement the analysis. Starting with CAPM, then moving on to FF3 and finally to FF5, ChatGPT was used to write the code to read the data and create the models based on the data. In the gold comparison, ChatGPT merged the gold data with the original datasets in order to create the models for gold and compare them to the original FF5 models. Another area in which AI helped was explaining the problems associated with using gold as the risk free rate and the importance of $\text{Var}(G)$ in the equation below: $$\text{Cov}(S-G,M-G)=\text{Cov}(S,M)-\text{Cov}(S,G)-\text{Cov}(M,G)+\text{Var}(G)$$
+ChatGPT was crucial in writing the R code to implement the analysis. Starting with CAPM, then moving on to FF3 and finally to FF5, ChatGPT was used to write the code to read the data and create the models based on the data. In the gold comparison, ChatGPT merged the gold data with the original datasets in order to create the models for gold and compare them to the original FF5 models. Another area in which AI helped was explaining the problems associated with using gold as the risk free rate and the importance of $\text{Var}(G)$ in the equation below:
+
+$$\text{Cov}(S-G,M-G)=\text{Cov}(S,M)-\text{Cov}(S,G)-\text{Cov}(M,G)+\text{Var}(G)$$
 
 # Results and Findings:
 The TBill and Gold regression models for each of the 10 industries are below. Note that for the TBill model, the dependent variable is $Y_{\text{TBill}} = R_i - R_f$ whereas for gold, it is $Y_{\text{Gold}} = R_i - R_g$. Consequently, the R-squared values for the models cannot be directly interpreted as evidence that gold produces more accurate predictions of actual industry returns.
 
 The original Fama–French Five-Factor (FF5) model using U.S. Treasury bills as the risk-free benchmark is:
+
 $$\boxed{ R_i-R_f =\alpha_i+\beta_M(R_m-R_f) +\beta_S SMB+\beta_H HML+\beta_R RMW+\beta_C CMA+\varepsilon_i }$$
 
 Compare that with the gold FF5 model:
+
 $$\boxed{ R_i-R_g=\alpha_{(g)}+\beta_{M(g)}(R_m-R_g)+\beta_{S(g)} SMB+\beta_{H(g)} HML+\beta_{R(g)} RMW+\beta_{C(g)} CMA+\varepsilon }$$
 
 | Industry | Benchmark | Intercept | Market | SMB | HML | RMW | CMA | R² | Adj. R² |
