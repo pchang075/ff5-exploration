@@ -1,12 +1,8 @@
 # Introduction
 The Fama-French model is a linear regression model that is used to predict industry returns using market factor exposures. The model was introduced by Eugene Fama and Kenneth French in 1992 as an improvement to the traditional capital asset pricing model, initially featuring three factors before being expanded to include five factors. The full five-factor model is given by 
 
-$$
-R_{i,t} - R_{f,t} = \alpha_t + \beta_{i, \mathsf{Mkt-RF}}(R_m - R_f)_t
-+ \beta_{i, \mathsf{SMB}}SMB_t
-+ \beta_{i, \mathsf{HML}}HML_t
-+ \beta_{i, \mathsf{RMW}}RMW_t
-+ \beta_{i, \mathsf{CMA}}CMA_t + \epsilon_{i,t}.
+$$ 
+R_{i,t} - R_{f,t} = \alpha_t + \beta_{i, \mathsf{Mkt-RF}}(R_m - R_f)_t + \beta_{i, \mathsf{SMB}}SMB_t + \beta_{i, \mathsf{HML}}HML_t + \beta_{i, \mathsf{RMW}}RMW_t + \beta_{i, \mathsf{CMA}}CMA_t + \epsilon_{i,t}.
 $$
 
 The data consists of value-weighted monthly returns of different portfolios of stocks derived from stocks listed on the NYSE and NASDAQ during that month. The market refers to the market portfolio of all stocks listed on the NYSE and NASDAQ. Value weighted means that we take the market value (outstanding shares in a given month multiplied by an average monthly price) of each stock and divide it by the market value of the market portfolio. For specific industry returns the data consists of monthly returns of an industry portfolio of stocks related to that industry. For example the healthcare industry portfolio includes stocks of companies in the healthcare, medical equipment and drug manufacturing. 

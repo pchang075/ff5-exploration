@@ -92,7 +92,7 @@ where $Z_j^{\mathsf{obs}}$ is the observed standardized coefficient variance for
 The joint test yielded a p-value of 0.0003, leading to rejection of the joint null hypothesis at the 0.05 significance level. This provides evidence against the hypothesis that all five underlying factor exposures remained constant throughout the sample period. Below are the results for the factor-specific hypothesis tests:
 
 <figure style="text-align: center;">
-  <img src="../figures/hypothesis_test_results.png"
+  <img src="figures/hypothesis_test_results.png"
        alt="Hypothesis test results"
        style="width: 75%;">
   <figcaption>
@@ -101,7 +101,7 @@ The joint test yielded a p-value of 0.0003, leading to rejection of the joint nu
 </figure>
 
 <figure style="text-align: center;">
-  <img src="../figures/null_distribution.png"
+  <img src="figures/null_distribution.png"
        alt="Null distribution of the joint test statistic"
        style="width: 75%;">
   <figcaption>
