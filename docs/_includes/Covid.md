@@ -1,4 +1,4 @@
-﻿# Covid Structural Break Analysis
+﻿## Covid Structural Break Analysis
 The Fama French five factor model is a successful linear model for fitting/explaining
 historical stock returns across a wide variety of stocks/portfolios in the U.S. The factors
 in this model are summaries of returns across the entire market (generally all stocks
@@ -39,7 +39,7 @@ the fama french five factor model is still a good model for fitting the data bef
 the pandemic, and if it still is, what factors became more important or less important in
 explaining returns in those industries pre and post pandemic.
 
-# Methodology
+### Methodology
 For the analysis we used monthly return data from the Fama French data library
 which contains daily, weekly, and monthly data on industry returns and the fama
 from 1926 to September 2026. We split our time horizon into two equal regimes
@@ -83,7 +83,7 @@ ChatGPT was used throughout the process for research tasks such as finding
 tests to verify the assumptions of multiple linear regression, providing code
 examples for implementing models in R and explaining the fama french factors.
 
-# Results and Findings
+### Results and Findings
 Results of the regression are summarized in the figure below. 
 
 ![Regression Results: Fama French Five Factor model in each industry. The first model is fit on the data before covid, and the second model is fit on the data after covid.](figures/Regression%20Output.png) 
@@ -116,7 +116,7 @@ Lasso regression kept all of the factors pre-covid and kept the same factors pos
 An interpretation is that the most prevalent factor pre and post-covid for explaining
 returns for healthcare firms is their investment strategies.
 
-# Discussion and Conclusions
+### Discussion and Conclusions
 The fama french five factor model is surprisingly robust to structural breaks in the
 market. Out of the five industries studied, three of those industries saw marginal
 changes in fit as measured by adjusted R^2, with the tech industry seeing improved fit

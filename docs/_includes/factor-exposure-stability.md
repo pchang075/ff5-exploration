@@ -1,4 +1,4 @@
-# Factor Exposure Stability Analysis
+## Factor Exposure Stability Analysis
 The conventional constant-coefficient specification of the Fama–French five-factor model assumes that the underlying factor exposures are constant over a given estimation period. In practice, coefficient estimates obtained from different estimation windows may fluctuate even when the underlying factor exposures are constant due to estimation uncertainty. This raises the question: Are the observed fluctuations in the estimated coefficients solely due to estimation uncertainty, or do they reflect time variation in the underlying factor exposures?
 
 Time variation in underlying factor exposures has implications for the reliability of factor models in financial applications. If exposures vary over time, full-sample coefficient estimates may not accurately represent an industry's current sensitivities to systematic risk factors, even when their standard errors are relatively small.
@@ -13,7 +13,7 @@ Then, they estimated the variance of the underlying factor exposures by subtract
 
 Our analysis studied the same question for the five-factor model using similar methods. We incorporated simulated data into the analysis and performed hypothesis tests to assess whether the observed rolling coefficient variances are unusually large under a constant-coefficient null hypothesis. While Fama and French (1997) estimated the magnitude of underlying coefficient variability using a variance decomposition, our study constructed empirical null distributions of rolling coefficient variances to formally test coefficient constancy. The simulation-based approach also allowed us to reproduce the dependence between rolling coefficient estimates arising from overlapping estimation windows. 
 
-## Methods
+### Methods
 The analysis used monthly factor returns from the five-factor dataset and monthly value-weighted technology industry returns from the industry portfolios dataset. The risk-free rate was subtracted from the industry returns to obtain excess returns, which served as the response variable. To create a null distribution of coefficient variances to compare the observed rolling coefficient variances to, we employed fixed-design wild bootstrapping to generate simulated data under the constant-coefficient null hypothesis. 
 
 We fit a full-sample linear model to all the data from July 1963 to September 2026. The coefficients from the fitted model were treated as the true underlying factor exposure values for the simulation procedure. 
@@ -88,7 +88,7 @@ $$
 
 where $Z_j^{\mathsf{obs}}$ is the observed standardized coefficient variance for factor $j$. The other elements of Equation 10 are defined in the same way as those in Equation 9. We used a significance level of 0.05 for all of the hypothesis tests.
 
-## Results and Discussion
+### Results and Discussion
 The joint test yielded a p-value of 0.0003, leading to rejection of the joint null hypothesis at the 0.05 significance level. This provides evidence against the hypothesis that all five underlying factor exposures remained constant throughout the sample period. Below are the results for the factor-specific hypothesis tests:
 
 <figure style="text-align: center;">
@@ -117,5 +117,5 @@ Our results are qualitatively consistent with Fama and French (1997). They obser
 
 Direct comparisons between the two studies are limited by differences in model specifications, industry classifications, sample periods, and statistical methodologies. Nevertheless, the findings of both studies suggest that the appropriateness of the constant-coefficient specification may differ across factor exposures. Because of this, full-sample coefficient estimates may not adequately represent an industry's factor exposures at a given point in time. Furthermore, while Fama and French estimated the magnitude of underlying coefficient variability, the standardized test statistics in our study quantify how unusual the observed coefficient variances are under the constant-coefficient null hypothesis.
 
-## Limitations and Future Work
+### Limitations and Future Work
 This analysis has five main limitations. First, the analysis was restricted to the technology industry, limiting the generalizability of the results to other industries. Second, only a single rolling window size was considered, so the sensitivity of the results to the choice of window size was not evaluated. Third, the HC3 residual adjustment and standard wild bootstrapping methods that we used do not explicitly account for serial dependence. Although the Breusch–Godfrey test did not provide statistically significant evidence of serial correlation, this does not establish its absence. Additionally, the simulated distribution was constructed under the joint null hypothesis, and the validity of factor-specific inference under partial alternatives was not established. Finally, the methodology assesses evidence against coefficient constancy but does not estimate the magnitude or characterize the temporal dynamics of underlying factor exposures. Future work could address these limitations by extending the analysis to additional industries, evaluating sensitivity to different rolling window sizes, incorporating serial dependence-robust simulation methods, and employing time-varying coefficient models to characterize the underlying factor exposure dynamics. Another avenue for future analysis could investigate testing procedures that provide valid factor-specific inference when other factor exposures are time-varying.

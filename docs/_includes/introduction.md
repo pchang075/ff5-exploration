@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 The Fama-French model is a linear regression model that is used to predict industry returns using market factor exposures. The model was introduced by Eugene Fama and Kenneth French in 1992 as an improvement to the traditional capital asset pricing model, initially featuring three factors before being expanded to include five factors. The full five-factor model is given by 
 
 $$ 
@@ -9,7 +9,7 @@ The data consists of value-weighted monthly returns of different portfolios of s
 
 The five factors are numeric summaries derived from the market portfolio that have specific economic interpretations. The market factor, RM-RF,  measures the excess return of the overall stock market over a risk-free rate. For the data in the Fama French data library the one-month treasury bill rate is used as the risk-free rate. The size factor, SMB, measures the return spread between small-cap and large-cap stocks. The value factor, HML, measures the return spread between high book-to-market (value) stocks and low book-to-market (growth) stocks. The profitability factor, RMW, measures the return spread between companies with high operating profitability and those with low operating profitability. Finally, the investment factor, CMA, measures the return spread between companies with conservative asset growth and those investing aggressively. 
 
-## Model Validation
+### Model Validation
 Prior to starting our analyses, we fit the Fama-French five-factor model to all of the available monthly return data from the technology industry and conducted several checks to confirm that the model satisfies the linear regression assumptions. We first checked for non-linearity and residual heteroskedasticity using a plot of the residuals against the fitted returns:
 
 <figure style="text-align: center;">
