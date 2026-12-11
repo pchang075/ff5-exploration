@@ -91,7 +91,7 @@ examples for implementing models in R and explaining the fama french factors.
 
 Results of the regression are summarized in the figure below. 
 
-![Regression Results: Fama French Five Factor model in each industry. The first model is fit on the data before covid, and the second model is fit on the data after covid.](./figures/Regression%20Output.png) 
+![Regression Results: Fama French Five Factor model in each industry. The first model is fit on the data before covid, and the second model is fit on the data after covid.](../figures/Regression%20Output.png) 
 
 In all industries except the tech industry and retail industry, adjusted R^2 decreased with the largest decreases
 occurring in the healthcare and consumer durables industry. In the tech industry
