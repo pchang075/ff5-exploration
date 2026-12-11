@@ -77,6 +77,3 @@ $$
 $$ 
 
 And even if we change the $Y$ to just be raw industry returns, gold does not outperform TBills (though the $R^2$ values are remarkably close). Possible directions for future work is to expand the dataset to include data before 2000s, possibly going back to 1900s and see if gold serves as a better metric than TBills in the high noon era of the Gold Standard prior to its sunset in the 1970s.
-
-# References:
-Abdullah, M., Abdou, H. A., Godfrey, C., Elamer, A. A., & Ahmed, Y. (2023). Assessing the use of gold as a zero-beta asset in empirical asset pricing: Application to the US equity market. _Journal of Risk and Financial Management, 16_(3), Article 204. [https://doi.org/10.3390/jrfm16030204](https://doi.org/10.3390/jrfm16030204?utm_source=chatgpt.com)
