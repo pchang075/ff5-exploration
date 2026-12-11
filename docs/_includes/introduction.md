@@ -2,12 +2,13 @@
 The Fama-French model is a linear regression model that is used to predict industry returns using market factor exposures. The model was introduced by Eugene Fama and Kenneth French in 1992 as an improvement to the traditional capital asset pricing model, initially featuring three factors before being expanded to include five factors. The full five-factor model is given by 
 
 $$
-    R_{i,t} - R_{f,t} = \alpha 
-    + \beta_{\mathsf{Mkt-RF}}(R_m - R_f)_t 
-    + \beta_{i,\mathsf{SMB}}SMB_t
-    + \beta_{i,\mathsf{HML}}HML_t
-    + \beta_{i,\mathsf{RMW}}RMW_t
-    + \beta_{i,\mathsf{CMA}}CMA_t + \epsilon_{i,t}. \qquad \qquad (1)
+\begin{aligned}
+    R_{i,t} - R_{f,t} = \alpha_t + \beta_{i, \mathsf{Mkt-RF}}(R_m - R_f)_t
+    + \beta_{i, \mathsf{SMB}}SMB_t
+    + \beta_{i, \mathsf{HML}}HML_t
+    + \beta_{i, \mathsf{RMW}}RMW_t
+    + \beta_{i, \mathsf{CMA}}CMA_t + \epsilon_{i,t}. \qquad \qquad (1)
+\end{aligned}
 $$
 
 Here, Mkt-RF is the market excess factor,...
