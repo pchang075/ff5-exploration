@@ -24,7 +24,7 @@ $$
 \frac{\hat{\epsilon}_t}{(1-h_{tt})}, \qquad \qquad (2)
 $$
 
-where $\hat{\epsilon}_t$ is the full-sample residual for observation $t$ and $h_{tt}$ is its leverage, given by the corresponding diagonal element of the hat matrix $H = X(X^{\mathsf{T}}X)^{-1}X^{\mathsf{T}}$. 
+where $$\hat{\epsilon}_t$$ is the full-sample residual for observation $$t$$ and $$h_{tt}$$ is its leverage, given by the corresponding diagonal element of the hat matrix $$H = X(X^{\mathsf{T}}X)^{-1}X^{\mathsf{T}}$$. 
 
 We generated 10,000 simulated datasets using standard wild bootstrapping, where each simulated $y_t^{*(b)}$ is given by
 
@@ -79,7 +79,7 @@ $$
 \begin{aligned}
 H_{0,j} &: \beta_{j,t} = \beta_j \forall t \in \{1,...,N\}, j \in \{1,...,5\}, \\
 H_{1,j} &: \exists t_1, t_2 \text { such that } \beta_{j,t_1} \ne \beta_{j,t_2}.
-\begin{aligned} \qquad \qquad (9)
+\end{aligned} \qquad \qquad (9)
 $$
 
 The factor-specific test statistic was the standardized coefficient variance $Z_j$, given by Equation 7. We used the single-step max-T adjustment to account for multiple testing. Each observed standardized coefficient variance was compared against the empirical null distribution of the joint test statistic rather than its respective factor-specific null distribution. The adjusted p-value was therefore given by
