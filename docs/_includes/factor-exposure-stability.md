@@ -5,9 +5,19 @@ Time variation in underlying factor exposures has implications for the reliabili
 
 Eugene Fama and Kenneth French explored this question in their paper titled *Industry Costs of Equity* (Fama and French, 1997). Their study focused on the Capital Asset Pricing Model and the Fama-French three-factor model and utilized monthly returns for 48 value-weighted industry portfolios from July 1963 to December 1994. They used 60-month rolling regressions and decomposed the temporal variance of the rolling coefficient estimates as follows:
 
+<table width="100%">
+    <tr>
+        <td width="5%"></td>
+        <td width="90%" align="center">
+
 $$
-\sigma^2(\text{Time Series}) = \sigma^2(\text{True}) + \sigma^2(\text{Estimation Error}). \hfill (1)
+\sigma^2(\text{Time Series}) = \sigma^2(\text{True}) + \sigma^2(\text{Estimation Error}).
 $$
+
+        </td>
+        <td width="5%" align="right">(1)</td>
+    </tr>
+</table>
 
 Then, they estimated the variance of the underlying factor exposures by subtracting the average squared standard error of the rolling coefficient estimates from their observed temporal variance. Their results indicated meaningful variation in industry factor exposures after accounting for estimation uncertainty.
 
