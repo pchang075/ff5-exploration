@@ -17,7 +17,7 @@ The five factors are numeric summaries derived from the market portfolio that ha
 Prior to starting our analyses, we fit the Fama-French five-factor model to all of the available monthly return data from the technology industry and conducted several checks to confirm that the model satisfies the linear regression assumptions. We first checked for non-linearity and residual heteroskedasticity using a plot of the residuals against the fitted returns:
 
 <figure style="text-align: center;">
-  <img src="../figures/residuals_vs_fitted.png"
+  <img src="figures/residuals_vs_fitted.png"
        alt="Residuals vs fitted returns"
        style="width: 75%;">
   <figcaption>
@@ -28,7 +28,7 @@ Prior to starting our analyses, we fit the Fama-French five-factor model to all 
 Since the residuals in the plot do not show any clear patterns with respect to the fitted returns, we can say that the linearity and homoskedasticity assumptions are satisfied. Next, we checked for volatility clusters and serial correlation using a plot of the residuals against time:
 
 <figure style="text-align: center;">
-  <img src="../figures/residuals_vs_time.png"
+  <img src="figures/residuals_vs_time.png"
        alt="Residuals vs time"
        style="width: 75%;">
   <figcaption>
@@ -39,7 +39,7 @@ Since the residuals in the plot do not show any clear patterns with respect to t
 Again, since the residuals in the plot do not show any clear patterns with respect to time, we can assume that volatility clustering and serial correlation are not serious issues for this model. We then used a Q-Q plot to check for departures from non-normality:
 
 <figure style="text-align: center;">
-  <img src="../figures/qq_plot.png"
+  <img src="figures/qq_plot.png"
        alt="Q-Q plot"
        style="width: 75%;">
   <figcaption>
@@ -50,7 +50,7 @@ Again, since the residuals in the plot do not show any clear patterns with respe
 The Q-Q plot shows that the observed residuals are consistent with those from a theoretical normal distribution aside for a slight deviation at the tails. However, this slight deviation is expected, so we can conclude that there are no significant departures from normality. Finally, we used a correlation heatmap to check for multicollinearity:
 
 <figure style="text-align: center;">
-  <img src="../figures/correlation_heatmap.png"
+  <img src="figures/correlation_heatmap.png"
        alt="Correlation heatmap"
        style="width: 75%;">
   <figcaption>
@@ -61,7 +61,7 @@ The Q-Q plot shows that the observed residuals are consistent with those from a 
 The heatmap shows that all of the factors have correlation values with magnitudes that are less than 0.36. The value and investment factors had a relatively higher correlation value of 0.682. To double check if this poses an issue, we calculated the variance infaltion factors for each factor:
 
 <figure style="text-align: center;">
-  <img src="../figures/vif_table.png"
+  <img src="figures/vif_table.png"
        alt="Variance inflation factor table"
        style="width: 75%;">
   <figcaption>
