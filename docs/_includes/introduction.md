@@ -3,7 +3,8 @@ The Fama-French model is a linear regression model that is used to predict indus
 
 $$
 \begin{aligned}
-    R_{i,t} - R_{f,t} = \alpha + \beta_{\mathsf{Mkt-RF}}(R_m - R_f)_t \\
+    R_{i,t} - R_{f,t} = \alpha 
+    &+ \beta_{\mathsf{Mkt-RF}}(R_m - R_f)_t \\
     &+ \beta_{i,\mathsf{SMB}}SMB_t \\
     &+ \beta_{i,\mathsf{HML}}HML_t \\
     &+ \beta_{i,\mathsf{RMW}}RMW_t \\
