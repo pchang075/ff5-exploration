@@ -6,7 +6,7 @@ Time variation in underlying factor exposures has implications for the reliabili
 Eugene Fama and Kenneth French explored this question in their paper titled *Industry Costs of Equity* (Fama and French, 1997). Their study focused on the Capital Asset Pricing Model and the Fama-French three-factor model and utilized monthly returns for 48 value-weighted industry portfolios from July 1963 to December 1994. They used 60-month rolling regressions and decomposed the temporal variance of the rolling coefficient estimates as follows:
 
 $$
-\sigma^2(\text{Time Series}) = \sigma^2(\text{True}) + \sigma^2(\text{Estimation Error}). \qquad (1)
+\sigma^2(\text{Time Series}) = \sigma^2(\text{True}) + \sigma^2(\text{Estimation Error}). \qquad \qquad (1)
 $$
 
 Then, they estimated the variance of the underlying factor exposures by subtracting the average squared standard error of the rolling coefficient estimates from their observed temporal variance. Their results indicated meaningful variation in industry factor exposures after accounting for estimation uncertainty.
@@ -21,7 +21,7 @@ We fit a full-sample linear model to all the data from July 1963 to September 20
 We performed three tests for heteroskedasticity and serial correlation on the full-sample model. The Breusch–Pagan and Breusch–Godfrey tests did not provide statistically significant evidence of heteroskedasticity associated with the explanatory variables or serial correlation, respectively. However, the ARCH LM test provided evidence of conditional heteroskedasticity. Therefore, we used HC3-adjusted residuals and fixed-design wild bootstrapping to account for heteroskedasticity. The HC3-adjusted residuals are given by
 
 $$
-\frac{\hat{\epsilon}_t}{(1-h_{tt})}, \qquad(2)
+\frac{\hat{\epsilon}_t}{(1-h_{tt})}, \qquad \qquad (2)
 $$
 
 where $\hat{\epsilon}_t$ the full-sample residual for observation $t$ and $h_{tt}$ is its leverage, given by the corresponding diagonal element of the hat matrix $H = X(X^{\mathsf{T}}X)^{-1}X^{\mathsf{T}}$. 
@@ -29,7 +29,7 @@ where $\hat{\epsilon}_t$ the full-sample residual for observation $t$ and $h_{tt
 We generated 10,000 simulated datasets using standard wild bootstrapping, where each simulated $y_t^{*(b)}$ is given by
 
 $$
-y_t^{*(b)} = \hat{y}_t + \tilde{\epsilon}_t\omega_t^{(b)}, \qquad(3)
+y_t^{*(b)} = \hat{y}_t + \tilde{\epsilon}_t\omega_t^{(b)}, \qquad \qquad (3)
 $$
 
 where $\hat{y}_t$ is the full-sample fitted value, $\tilde{\epsilon}_t$ is the corresponding HC3-adjusted residual, and $\omega_t^{(b)}$ is an independently generated Rademacher weight that takes values −1 or 1 with equal probability. The observed factor returns were held fixed across all simulated datasets.
@@ -41,7 +41,7 @@ We then fit a rolling regression model to the observed data and calculated the o
 The hypothesis tests consisted of a joint test and five factor-specific tests. The main test statistic is the coefficient variance, given by 
 
 $$
-S_j = \frac{1}{T-1} \sum_{t=1}^T (\hat{\beta}_{j,t} - \bar{\hat{\beta}}_j)^2, \qquad(4)
+S_j = \frac{1}{T-1} \sum_{t=1}^T (\hat{\beta}_{j,t} - \bar{\hat{\beta}}_j)^2, \qquad \qquad (4)
 $$
 
 where $T$ is the number of rolling estimation windows, $\hat{\beta}_{j,t}$ is the estimated coefficient for factor $j$ in window $t$, and $\bar{\hat{\beta}}_j$ is the mean of the rolling coefficient estimates for factor $j$. The null and alternative hypotheses for the joint test were
@@ -50,25 +50,25 @@ $$
 \begin{aligned}
 H_0 &: \beta_{j,t} = \beta_j \quad \forall j \in \{1,...,5\}, t \in \{1,...,N\}, \\
 H_1 &: \exists j, t_1, t_2 \text{ such that } \beta_{j,t_1} \ne \beta_{j,t_2}.
-\end{aligned} \qquad(5)
+\end{aligned} \qquad \qquad (5)
 $$
 
 The joint test statistic used for this test was 
 
 $$
-S_{\mathrm{\mathsf{joint}}} = \max_{j \in \{1,...,5\}} Z_j, \qquad(6)
+S_{\mathrm{\mathsf{joint}}} = \max_{j \in \{1,...,5\}} Z_j, \qquad \qquad (6)
 $$
 
 where $Z_j$ is the standardized coefficient variance, given by 
 
 $$
-Z_j = \frac{S_j - \hat{\mu}_{j,0}}{\hat{\sigma}_{j,0}}. \qquad(7)
+Z_j = \frac{S_j - \hat{\mu}_{j,0}}{\hat{\sigma}_{j,0}}. \qquad \qquad (7)
 $$
 
 Here, $\hat{\mu}_{j,0}$ and $\hat{\sigma}_{j,0}$ are the empirical mean and standard deviation of the simulated null distribution of rolling coefficient variances for factor $j$, respectively. The coefficient variances were standardized to account for differences in the location and dispersion of the factor-specific null distributions, allowing the statistics to be compared on a common scale. The same standardization parameters were applied to the observed and simulated coefficient variances, and the joint test statistic was calculated separately for each simulated dataset. The p-value for the test was
 
 $$
-p_{\mathrm{\mathsf{joint}}} = \frac{1 + \sum_{b=1}^B \mathbb{1}(S_{\mathsf{joint}}^(b) \ge S_{\mathsf{joint}}^{\mathsf{obs}})}{B+1}. \qquad(8)
+p_{\mathrm{\mathsf{joint}}} = \frac{1 + \sum_{b=1}^B \mathbb{1}(S_{\mathsf{joint}}^(b) \ge S_{\mathsf{joint}}^{\mathsf{obs}})}{B+1}. \qquad \qquad (8)
 $$
 
 Here, $B$ is the number of simulated datasets, $S_{\mathsf{joint}}^{(b)}$ is the joint test statistic for the $b$th simulated dataset, $S_{\mathsf{joint}}^{\mathsf{obs}}$ is the observed joint test statistic, and $\mathbb{1}(\cdot)$ is the indicator function, which takes a value of 1 if its argument is true and 0 otherwise.
@@ -77,13 +77,13 @@ For the factor-specific tests, the null and alternative hypotheses were
 
 $$
 H_{0,j} \colon \beta_{j,t} = \beta_j \forall t \in \{1,...,N\}, j \in \{1,...,5\},
-H_{1,j} \colon \exists t_1, t_2 \text { such that } \beta_{j,t_1} \ne \beta_{j,t_2}. \qquad(9)
+H_{1,j} \colon \exists t_1, t_2 \text { such that } \beta_{j,t_1} \ne \beta_{j,t_2}. \qquad \qquad (9)
 $$
 
 The factor-specific test statistic was the standardized coefficient variance $Z_j$, given by Equation 7. We used the single-step max-T adjustment to account for multiple testing. Each observed standardized coefficient variance was compared against the empirical null distribution of the joint test statistic rather than its respective factor-specific null distribution. The adjusted p-value was therefore given by
 
 $$
-p_{j,\mathsf{adj}} = \frac{1 + \sum_{b=1}^B \mathbb{1}(S_{\mathsf{joint}}^{(b)} \ge Z_j^{\mathsf{obs}})}{B+1}, \qquad(10)
+p_{j,\mathsf{adj}} = \frac{1 + \sum_{b=1}^B \mathbb{1}(S_{\mathsf{joint}}^{(b)} \ge Z_j^{\mathsf{obs}})}{B+1}, \qquad \qquad (10)
 $$
 
 where $Z_j^{\mathsf{obs}}$ is the observed standardized coefficient variance for factor $j$. The other elements of Equation 10 are defined in the same way as those in Equation 9. We used a significance level of 0.05 for all of the hypothesis tests.
