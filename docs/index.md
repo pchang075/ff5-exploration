@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Fama-French Five-Factor Model: Robustness and Augmentation
+title: "Fama-French Five-Factor Model: Robustness and Augmentation"
 ---
 
 *Peyton Chang, Leo Hernandez, and Austin Wang*
