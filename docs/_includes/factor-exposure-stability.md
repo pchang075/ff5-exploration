@@ -96,7 +96,7 @@ The joint test yielded a p-value of 0.0003, leading to rejection of the joint nu
 <figure style="text-align: center;">
   <img src="figures/hypothesis_test_results.png"
        alt="Hypothesis test results"
-       style="width: 150%;">
+       style="width: 150%; max-width: none; position: relative; left: 50%; transform: translateX(-50%); display: block;">
   <figcaption>
     Table 2. Hypothesis test results.
   </figcaption>
