@@ -1,4 +1,4 @@
-# Fama–French Five-Factor Robustness and Augmentation
+# Fama French Five-Factor Model: Robustness and Augmentation
 Authors: Peyton Chang, Leo Hernandez, and Austin Wang
 
 ## Overview
