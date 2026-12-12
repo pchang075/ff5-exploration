@@ -1,8 +1,8 @@
 # Fama-French Five-Factor Model: Robustness and Augmentation
-Authors: Peyton Chang, Leo Hernandez, and Austin Wang
+*Peyton Chang, Leo Hernandez, and Austin Wang*
 
 ## Overview
-This statistical research project evaluates the Fama–French five-factor model through three complementary analyses:
+This statistical research project evaluates the Fama–French five-factor model through three analyses:
 1. Gold Risk-Free Rate Analysis: Investigates whether gold is a suitable alternative to U.S. Treasury bills as the risk-free benchmark across ten industry portfolios.
 2. COVID-19 Structural Break Analysis: Examines changes in model fit and factor importance across selected industries before and after the COVID-19 pandemic.
 3. Factor Exposure Stability Analysis: Investigates whether fluctuations in estimated factor exposures for the technology industry can be attributed solely to estimation uncertainty or reflect underlying time variation.
