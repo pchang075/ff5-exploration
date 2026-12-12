@@ -59,7 +59,7 @@ The heatmap shows that all of the factors have correlation values with magnitude
 <figure style="text-align: center;">
   <img src="figures/vif_table.png"
        alt="Variance inflation factor table"
-       style="width: 50%;">
+       style="width: 30%;">
   <figcaption>
     Table 1. Variance inflation factor table.
   </figcaption>
