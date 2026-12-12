@@ -4,8 +4,7 @@ title: Fama French 5-Factor Robustness and Augmentation
 ---
 
 # Fama French 5-Factor Robustness and Augmentation
-
-Peyton Chang, Leo Hernandez, Austin Wang
+*Peyton Chang, Leo Hernandez, Austin Wang*
 
 {% include mathjax.html %}
 
