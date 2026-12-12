@@ -105,7 +105,7 @@ The joint test yielded a p-value of 0.0003, leading to rejection of the joint nu
 <figure style="text-align: center;">
   <img src="figures/null_distribution.png"
        alt="Null distribution of the joint test statistic"
-       style="width: 75%;">
+       style="width: 90%;">
 </figure>
 
 The tests for the value (HML) and investment (CMA) factors were statistically significant even at a significance level of 0.01, providing strong evidence against the constant-coefficient null hypothesis for those factors. Although the test for the profitability factor (RMW) yielded a relatively small p-value of 0.0643, it did not reach statistical significance at the 0.05 significance level. The tests for the market excess (Mkt-RF) and size (SMB) factors also provided insufficient evidence to reject their respective null hypotheses. However, failure to reject these hypotheses does not establish that the underlying exposures are constant.
